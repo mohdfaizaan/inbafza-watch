@@ -1,0 +1,52 @@
+/* Watch-specific finishing: champagne, black, ivory; typography stays in styles.css. */
+.hero .hero-copy h1>span{overflow:hidden;animation:none;padding-bottom:.13em;margin-bottom:-.13em}
+.hero-line-inner{display:block}
+.js-motion .hero .hero-enter{animation:none}
+.collection-navigation-meta{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:25px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.collection-number{font-size:10px;letter-spacing:.15em;color:var(--gold);font-variant-numeric:tabular-nums}
+.collection-fine-line{display:block;width:110px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.collection-fine-line>i{position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--collection-part,.25));transform-origin:left;transition:transform .65s var(--ease)}
+.collection-navigation-meta>span:last-child{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.collection-caption{padding-top:25px}
+.atelier-image[data-craft]>img{object-position:50% 44%;transform:scale(1.12);transition:transform 1.3s var(--ease)}
+.atelier-image[data-craft=finish]>img{object-position:50% 39%}
+.atelier-image[data-craft=movement]>img{object-position:65% 50%;transform:scale(1.035)}
+.atelier-image[data-craft]:hover>img{transform:scale(1.18)}
+.atelier-image[data-craft=movement]:hover>img{transform:scale(1.07)}
+.atelier-image:after{content:'';position:absolute;inset:12px;border:1px solid #d8cbaa40;pointer-events:none}
+.atelier-study-index{position:absolute;top:29px;left:29px;z-index:2;font-size:9px;letter-spacing:.15em;color:var(--gold);padding:7px 10px;background:#0809099c;border:1px solid #c6ac7b40}
+.atelier-image .image-caption{z-index:2;background:#080909a8;padding:7px 10px;left:20px;bottom:20px;max-width:calc(100% - 40px);font-size:10px}
+.craft-item button{transition:color .3s,padding-left .4s var(--ease)}
+.craft-item button[aria-expanded=true]{color:#7b653b;padding-left:9px}
+.watch-dialog[open]{animation:watch-detail-arrive .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes watch-detail-arrive{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+[data-inspector]{overflow:hidden;isolation:isolate}
+[data-inspector]>img{transform:translate3d(var(--inspect-x,0px),var(--inspect-y,0px),0) scale(var(--inspect-scale,1));transition:transform .4s var(--ease);transform-origin:center;user-select:none;-webkit-user-drag:none}
+[data-inspector][data-inspect-active=true]{cursor:grab;touch-action:none}
+[data-inspector][data-inspect-dragging=true]{cursor:grabbing}
+[data-inspector][data-inspect-dragging=true]>img{transition:none}
+.inspect-toolbar{position:absolute;z-index:4;left:20px;right:20px;bottom:19px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:9px 12px;background:#080909e6;border:1px solid #c6ac7b6b;border-radius:24px;color:var(--white);cursor:default}
+.inspect-toggle{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:10px;color:var(--white);border:0;background:none;padding:3px 7px}
+.inspect-toggle:hover,.inspect-toggle:focus-visible{color:var(--gold)}
+.inspect-toggle>span:last-child{font-size:18px;color:var(--gold)}
+.inspect-controls{display:flex;align-items:center;gap:10px;flex:1;max-width:180px;min-width:100px}
+.inspect-controls[hidden]{display:none}
+.inspect-controls input{width:100%;min-width:60px;accent-color:var(--gold);cursor:ew-resize}
+.inspect-controls output{font-size:9px;min-width:29px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.inspect-help{position:absolute;z-index:3;left:22px;right:22px;bottom:88px;font-size:9px;line-height:1.5;color:#f5f3ed;background:#080909b8;padding:7px 10px;text-align:center;pointer-events:none}
+[data-inspector]:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}
+@media(max-width:760px){.collection-navigation-meta{margin-top:19px;gap:15px}.collection-navigation-meta>span:last-child{font-size:7px}.collection-fine-line{width:70px}.collection-caption{padding-top:20px}.atelier-image .image-caption{font-size:9px}.inspect-toolbar{left:13px;right:13px;bottom:14px;padding:6px 8px;gap:5px 10px;border-radius:20px}.inspect-toggle{min-height:36px;font-size:9px;gap:12px}.inspect-controls{max-width:145px}.inspect-help{bottom:77px;font-size:8px;left:15px;right:15px}.watch-dialog .detail-image{min-height:440px}}
+@media(prefers-reduced-motion:reduce){.hero-line-inner{will-change:auto}.watch-dialog[open]{animation:none}.atelier-image[data-craft]>img{transform:none}.collection-fine-line>i,[data-inspector]>img{transition:none}}
+body[data-motion=paused] .atelier-image[data-craft]>img{transform:none}
+@media(forced-colors:active){.inspect-toolbar,.inspect-help{background:Canvas;color:CanvasText;border-color:CanvasText}.inspect-toggle,.inspect-toggle>span:last-child,.inspect-controls output{color:CanvasText}}
+
+.inspect-toggle{min-height:44px}
+
+.inspect-controls>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+body[data-motion=paused] .watch-dialog[open]{animation:none}
+
+/* The SVG shares the photograph’s cover geometry and its parent’s subtle drift. */
+.cursor-dial{position:absolute;display:block;pointer-events:none;overflow:visible;max-width:none;height:auto}
+.cursor-seconds-hand{transform-origin:0 0}
+.cursor-dial[data-moving=true] .cursor-seconds-hand{will-change:transform}
